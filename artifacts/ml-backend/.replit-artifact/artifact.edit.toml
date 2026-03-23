@@ -1,0 +1,23 @@
+kind = "api"
+  previewPath = "/ml"
+  title = "AML ML Backend"
+  version = "1.0.0"
+  id = "aml-ml-backend"
+
+  [[services]]
+  localPort = 8001
+  name = "AML ML Backend"
+  paths = ["/ml"]
+
+  [services.development]
+  run = "bash -c 'cd artifacts/ml-backend && pip install -r requirements.txt -q && PORT=8001 python main.py'"
+
+  [services.production.run]
+  args = ["bash", "-c", "cd artifacts/ml-backend && python main.py"]
+
+  [services.production.run.env]
+  PORT = "8001"
+
+  [services.production.health.startup]
+  path = "/ml/api/healthz"
+  

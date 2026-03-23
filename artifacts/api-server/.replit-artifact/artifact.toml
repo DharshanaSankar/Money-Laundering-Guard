@@ -30,3 +30,11 @@ NODE_ENV = "production"
 
 [services.production.health.startup]
 path = "/api/healthz"
+
+[[services]]
+localPort = 8000
+name = "AML ML Backend"
+paths = ["/ml"]
+
+[services.development]
+run = "bash -c 'cd /home/runner/workspace/artifacts/ml-backend && PORT=8000 python main.py'"
